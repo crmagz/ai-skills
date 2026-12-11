@@ -2,7 +2,7 @@
 """
 List available handoff documents in the current project.
 
-Searches for handoff documents in .codex/handoffs/ and legacy .claude/handoffs/.
+Searches for handoff documents in .claude/handoffs/ and .codex/handoffs/.
 - Filename with date
 - Title extracted from document
 - Status (if marked complete)
@@ -11,6 +11,8 @@ Usage:
     python list_handoffs.py           # List handoffs in current project
     python list_handoffs.py /path     # List handoffs in specified path
 """
+
+from __future__ import annotations
 
 import os
 import re
@@ -103,11 +105,11 @@ def main():
     handoffs = list_handoffs(project_path)
 
     if not handoffs:
-        print(f"No handoffs found in {project_path}/.codex/handoffs/ or .claude/handoffs/")
+        print(f"No handoffs found in {project_path}/.claude/handoffs/ or .codex/handoffs/")
         print("\nTo create a handoff, run: python create_handoff.py [task-slug]")
         return
 
-    print(f"Found {len(handoffs)} handoff(s) in Codex and legacy handoff directories\n")
+    print(f"Found {len(handoffs)} handoff(s) in .claude/handoffs and .codex/handoffs\n")
     print("-" * 80)
 
     for h in handoffs:

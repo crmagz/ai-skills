@@ -1,0 +1,16 @@
+{
+  "name": "docs",
+  "version": "1.0.0",
+  "description": "Documentation standards for Helm, JavaScript/TypeScript, Python, and YAML.",
+  "author": {
+    "name": "crmagz"
+  },
+  "repository": "https://github.com/crmagz/ai-skills",
+  "keywords": [
+    "documentation",
+    "helm",
+    "jsdoc",
+    "docstrings",
+    "yaml"
+  ]
+}

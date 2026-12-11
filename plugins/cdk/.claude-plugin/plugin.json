@@ -1,0 +1,14 @@
+{
+  "name": "cdk",
+  "version": "1.0.0",
+  "description": "Workflow for adding infrastructure resources to an AWS CDK repository.",
+  "author": {
+    "name": "crmagz"
+  },
+  "repository": "https://github.com/crmagz/ai-skills",
+  "keywords": [
+    "cdk",
+    "aws",
+    "infrastructure"
+  ]
+}

@@ -17,6 +17,8 @@ Usage:
     python create_handoff.py  # auto-generates slug from timestamp
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import re
@@ -380,7 +382,7 @@ def main():
     print(f"1. Open {filepath}")
     print(f"2. Replace [TODO: ...] placeholders with actual content")
     print(f"3. Focus especially on 'Important Context' and 'Immediate Next Steps'")
-    print(f"4. Run: python validate_handoff.py {filepath}")
+    print(f"4. Run: python3 {Path(__file__).resolve().parent / 'validate_handoff.py'} {filepath}")
     print(f"   (Checks for completeness and accidental secrets)")
 
     return filepath

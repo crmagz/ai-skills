@@ -1,0 +1,14 @@
+{
+  "name": "git",
+  "version": "1.0.0",
+  "description": "Conventional commit and pull request workflows.",
+  "author": {
+    "name": "crmagz"
+  },
+  "repository": "https://github.com/crmagz/ai-skills",
+  "keywords": [
+    "git",
+    "commits",
+    "pull-requests"
+  ]
+}

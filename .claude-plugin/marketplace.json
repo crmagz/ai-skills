@@ -1,0 +1,46 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-skills",
+  "description": "Generic AI-agent skills for software delivery workflows.",
+  "owner": {
+    "name": "crmagz"
+  },
+  "plugins": [
+    {
+      "name": "session",
+      "source": "./plugins/session",
+      "description": "Create, validate, list, and resume durable session handoffs for long-running work.",
+      "category": "productivity"
+    },
+    {
+      "name": "git",
+      "source": "./plugins/git",
+      "description": "Conventional commit and pull request workflows.",
+      "category": "development"
+    },
+    {
+      "name": "docs",
+      "source": "./plugins/docs",
+      "description": "Documentation standards for Helm, JavaScript/TypeScript, Python, and YAML.",
+      "category": "documentation"
+    },
+    {
+      "name": "python",
+      "source": "./plugins/python",
+      "description": "Workflows for adding FastAPI endpoints and service modules to Python services.",
+      "category": "development"
+    },
+    {
+      "name": "cdk",
+      "source": "./plugins/cdk",
+      "description": "Workflow for adding infrastructure resources to an AWS CDK repository.",
+      "category": "infrastructure"
+    },
+    {
+      "name": "planning",
+      "source": "./plugins/planning",
+      "description": "Risk-scaled implementation planning and adversarial code review.",
+      "category": "development"
+    }
+  ]
+}

@@ -5,14 +5,23 @@ description: Create, validate, list, assess, and resume durable session handoffs
 
 # Session Handoff
 
-Preserve the precise state another agent needs to continue safely. Store new handoffs in `.codex/handoffs/`; scripts also discover legacy `.claude/handoffs/` documents so existing history remains usable.
+Preserve the precise state another agent needs to continue safely. Store new handoffs in `.claude/handoffs/`; the scripts also discover `.codex/handoffs/` documents so existing history remains usable.
+
+## Script Location
+
+The scripts live in this skill's `scripts/` directory and run on Python 3.9 or newer, including the `python3` that ships with macOS.
+
+- In Claude Code, `${CLAUDE_SKILL_DIR}` below resolves to this skill's directory.
+- In Codex or any agent that does not substitute it, replace `${CLAUDE_SKILL_DIR}` with the directory that contains this `SKILL.md`.
+
+Run every script from the project root.
 
 ## Create
 
-1. From the project root, create a scaffold:
+1. Create a scaffold:
 
    ```bash
-   python /Users/bluewizard/.codex/skills/session-handoff/scripts/create_handoff.py <task-slug>
+   python3 "${CLAUDE_SKILL_DIR}/scripts/create_handoff.py" <task-slug>
    ```
 
    For a continuation, pass `--continues-from <filename>`.
@@ -21,7 +30,7 @@ Preserve the precise state another agent needs to continue safely. Store new han
 4. Validate before reporting completion:
 
    ```bash
-   python /Users/bluewizard/.codex/skills/session-handoff/scripts/validate_handoff.py <handoff-file>
+   python3 "${CLAUDE_SKILL_DIR}/scripts/validate_handoff.py" <handoff-file>
    ```
 
    Do not finalize if secrets are reported or the score is below 70.
@@ -34,12 +43,12 @@ Use `references/handoff-template.md` to ensure the document is complete. Avoid a
 1. List available handoffs:
 
    ```bash
-   python /Users/bluewizard/.codex/skills/session-handoff/scripts/list_handoffs.py
+   python3 "${CLAUDE_SKILL_DIR}/scripts/list_handoffs.py"
    ```
 2. Assess freshness before acting:
 
    ```bash
-   python /Users/bluewizard/.codex/skills/session-handoff/scripts/check_staleness.py <handoff-file>
+   python3 "${CLAUDE_SKILL_DIR}/scripts/check_staleness.py" <handoff-file>
    ```
 3. Read the entire selected handoff and any linked predecessor. Then follow `references/resume-checklist.md` before modifying files.
 4. Start at Immediate Next Steps item 1 only after reconciling the handoff with current branch, worktree, repository, and environment state.
