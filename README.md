@@ -15,14 +15,14 @@ These files are intentionally organization-neutral. Replace placeholder package 
 
 | Plugin | Skills | Commands |
 |--------|--------|----------|
-| `session` | `session-handoff` | `/session:handoff`, `/session:resume` |
+| `session` | `session-handoff` | `/handoff`, `/handoff-resume` |
 | `git` | `git-commit`, `git-pull-request` | |
 | `docs` | `helm-documentation`, `javascript-typescript-documentation`, `python-documentation`, `yaml-documentation` | |
 | `python` | `python-add-endpoint`, `python-add-service` | |
 | `cdk` | `cdk-add-resource` | |
-| `planning` | `ai-plan`, `ai-adversarial-review` | |
+| `planning` | `ai-plan`, `ai-adversarial-review` | `/adversarial-review` |
 
-Claude Code namespaces plugin skills and commands by plugin, so a skill runs as `/<plugin>:<skill>`, for example `/git:git-commit`. Claude also invokes skills on its own when a request matches their description.
+Plugin commands run by their bare name, such as `/handoff` or `/adversarial-review`, as long as no other command uses that name; the namespaced form, such as `/session:handoff`, always works. Skills run as `/<plugin>:<skill>`, for example `/git:git-commit`, and Claude also invokes them on its own when a request matches their description.
 
 ## Install in Claude Code
 
@@ -52,9 +52,13 @@ claude plugin validate .
 
 ## Session handoffs
 
-`/session:handoff [task-slug]` writes a handoff to `.claude/handoffs/` in the current project, fills it in from the conversation, and validates it. `/session:resume [handoff-file]` lists handoffs, checks staleness, and resumes from one. Both read `.claude/handoffs/` and `.codex/handoffs/`.
+`/handoff [task-slug]` writes a handoff to `.claude/handoffs/` in the current project, fills it in from the conversation, and validates it. `/handoff-resume [handoff-file]` lists handoffs, checks staleness, and resumes from one. Both read `.claude/handoffs/` and `.codex/handoffs/`.
 
 Claude Code treats `.claude/` as a protected folder, so it asks before editing the new handoff there. The helper scripts in `plugins/session/skills/session-handoff/scripts/` run on Python 3.9 or newer, including the `python3` that ships with macOS.
+
+## Adversarial review
+
+`/adversarial-review [pull-request | path]` runs the `ai-adversarial-review` skill against a pull request, a path, or the current branch's changes when given no target.
 
 ## Codex and other agents
 
