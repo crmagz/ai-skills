@@ -1,0 +1,13 @@
+{
+  "name": "planning",
+  "version": "1.0.0",
+  "description": "Risk-scaled implementation planning and adversarial code review.",
+  "author": {
+    "name": "crmagz"
+  },
+  "repository": "https://github.com/crmagz/ai-skills",
+  "keywords": [
+    "planning",
+    "code-review"
+  ]
+}
