@@ -1,6 +1,5 @@
 {
   "name": "session",
-  "version": "1.0.0",
   "description": "Create, validate, list, and resume durable session handoffs for long-running work.",
   "author": {
     "name": "crmagz"

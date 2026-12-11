@@ -106,7 +106,7 @@ def main():
 
     if not handoffs:
         print(f"No handoffs found in {project_path}/.claude/handoffs/ or .codex/handoffs/")
-        print("\nTo create a handoff, run: python create_handoff.py [task-slug]")
+        print(f"\nTo create a handoff, run: python3 {Path(__file__).resolve().parent / 'create_handoff.py'} [task-slug]")
         return
 
     print(f"Found {len(handoffs)} handoff(s) in .claude/handoffs and .codex/handoffs\n")
@@ -116,7 +116,7 @@ def main():
         print(f"  Date: {format_date(h['date'])}")
         print(f"  Title: {h['title']}")
         print(f"  Status: {h['status']}")
-        print(f"  File: {h['filename']}")
+        print(f"  File: {os.path.relpath(h['path'], project_path)}")
         print("-" * 80)
 
     print(f"\nTo resume from a handoff, read the document and follow the resume checklist.")

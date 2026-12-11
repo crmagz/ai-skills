@@ -18,13 +18,13 @@ Run every script from the project root.
 
 ## Create
 
-1. Create a scaffold:
+1. List existing handoffs with `list_handoffs.py` (see Resume), then create a scaffold once:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/create_handoff.py" <task-slug>
    ```
 
-   For a continuation, pass `--continues-from <filename>`.
+   For a continuation, pass `--continues-from <path>` with a path from the list. For unrelated work, pass `--fresh`; otherwise the scaffold links the most recent handoff. The script exits without creating a file when `--continues-from` matches nothing.
 2. Complete every placeholder. Prioritize Current State Summary, Important Context, Decisions Made, Immediate Next Steps, critical files, branch/worktree state, validation, and known blockers.
 3. Mention environment variable names only. Never include credentials, tokens, keys, connection strings, or secret values.
 4. Validate before reporting completion:

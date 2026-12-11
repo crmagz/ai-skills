@@ -36,7 +36,7 @@ claude plugin marketplace add crmagz/ai-skills
 claude plugin install session@ai-skills
 ```
 
-Inside a session, the same steps are `/plugin marketplace add crmagz/ai-skills` and `/plugin install session@ai-skills`, or browse with `/plugin`. Restart Claude Code after installing. Pull later changes with `claude plugin marketplace update ai-skills`.
+Inside a session, the same steps are `/plugin marketplace add crmagz/ai-skills` and `/plugin install session@ai-skills`, or browse with `/plugin`. Restart Claude Code after installing. Plugins carry no pinned version, so each install tracks the repository's latest commit. Pull later changes with `claude plugin marketplace update ai-skills`, then `claude plugin update <plugin>@ai-skills` for each installed plugin, and restart.
 
 To work on the plugins from a local clone, add the clone instead. Relative-path plugins from a local marketplace load in place, so edits apply after a restart:
 

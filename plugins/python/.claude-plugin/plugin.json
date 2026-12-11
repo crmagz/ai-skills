@@ -1,6 +1,5 @@
 {
   "name": "python",
-  "version": "1.0.0",
   "description": "Workflows for adding FastAPI endpoints and service modules to Python services.",
   "author": {
     "name": "crmagz"

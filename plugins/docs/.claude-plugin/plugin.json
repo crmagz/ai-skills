@@ -1,6 +1,5 @@
 {
   "name": "docs",
-  "version": "1.0.0",
   "description": "Documentation standards for Helm, JavaScript/TypeScript, Python, and YAML.",
   "author": {
     "name": "crmagz"

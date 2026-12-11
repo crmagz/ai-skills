@@ -136,23 +136,42 @@ def find_previous_handoffs(project_path: str) -> list[dict]:
     return handoffs
 
 
-def get_previous_handoff_info(project_path: str, continues_from: str = None) -> dict:
+def find_handoff(handoffs: list[dict], continues_from: str) -> dict | None:
+    """Match a handoff by path or filename, preferring an exact filename match."""
+    target = Path(continues_from)
+    if len(target.parts) > 1:
+        resolved = target.resolve()
+        for h in handoffs:
+            if Path(h["path"]).resolve() == resolved:
+                return h
+    name = target.name
+    for h in handoffs:
+        if h["filename"] == name:
+            return h
+    for h in handoffs:
+        if name in h["filename"]:
+            return h
+    return None
+
+
+def get_previous_handoff_info(
+    project_path: str, continues_from: str = None, fresh: bool = False
+) -> dict:
     """Get information about the previous handoff for chaining."""
     handoffs = find_previous_handoffs(project_path)
 
     if continues_from:
-        # Find specific handoff
-        for h in handoffs:
-            if continues_from in h["filename"]:
-                return {
-                    "exists": True,
-                    "filename": h["filename"],
-                    "relative_path": h["relative_path"],
-                    "title": h["title"],
-                }
+        h = find_handoff(handoffs, continues_from)
+        if h:
+            return {
+                "exists": True,
+                "filename": h["filename"],
+                "relative_path": h["relative_path"],
+                "title": h["title"],
+            }
         return {"exists": False, "filename": continues_from, "title": "Not found"}
 
-    elif handoffs:
+    elif handoffs and not fresh:
         # Suggest most recent
         most_recent = handoffs[0]
         return {
@@ -169,7 +188,8 @@ def get_previous_handoff_info(project_path: str, continues_from: str = None) -> 
 def generate_handoff(
     project_path: str,
     slug: str = None,
-    continues_from: str = None
+    continues_from: str = None,
+    fresh: bool = False,
 ) -> str:
     """Generate a handoff document with pre-filled metadata."""
 
@@ -197,7 +217,7 @@ def generate_handoff(
     git_info = get_git_info(project_path)
 
     # Get previous handoff info for chaining
-    prev_handoff = get_previous_handoff_info(project_path, continues_from)
+    prev_handoff = get_previous_handoff_info(project_path, continues_from, fresh)
 
     # Build pre-filled sections
     branch_line = git_info["branch"] if git_info["branch"] else "[not a git repo or detached HEAD]"
@@ -358,7 +378,12 @@ def main():
     parser.add_argument(
         "--continues-from",
         dest="continues_from",
-        help="Filename of previous handoff this continues from"
+        help="Path or filename of the previous handoff this continues from"
+    )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Start a new chain instead of linking the most recent handoff"
     )
 
     args = parser.parse_args()
@@ -366,16 +391,22 @@ def main():
     # Get project path (current working directory)
     project_path = os.getcwd()
 
-    # Check for existing handoffs to suggest chaining
-    if not args.continues_from:
-        prev_handoffs = find_previous_handoffs(project_path)
-        if prev_handoffs:
-            print(f"Found {len(prev_handoffs)} existing handoff(s).")
-            print(f"Most recent: {prev_handoffs[0]['filename']}")
-            print(f"Use --continues-from <filename> to link handoffs.\n")
+    if args.continues_from and args.fresh:
+        parser.error("--continues-from and --fresh cannot be used together")
+
+    prev_handoffs = find_previous_handoffs(project_path)
+    if args.continues_from and not find_handoff(prev_handoffs, args.continues_from):
+        print(f"Error: no handoff matches --continues-from {args.continues_from}", file=sys.stderr)
+        print("Run list_handoffs.py to see available handoffs. No file was created.", file=sys.stderr)
+        sys.exit(1)
+
+    if not args.continues_from and not args.fresh and prev_handoffs:
+        print(f"Found {len(prev_handoffs)} existing handoff(s).")
+        print(f"Linked to the most recent: {prev_handoffs[0]['filename']}")
+        print("Edit the Handoff Chain section if this work is unrelated.\n")
 
     # Generate handoff
-    filepath = generate_handoff(project_path, args.slug, args.continues_from)
+    filepath = generate_handoff(project_path, args.slug, args.continues_from, args.fresh)
 
     print(f"Created handoff document: {filepath}")
     print(f"\nNext steps:")
