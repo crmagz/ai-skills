@@ -7,7 +7,7 @@ Resume work from a session handoff by following the session-handoff skill.
 
 Arguments: $ARGUMENTS
 
-1. If no handoff file was given above, list the available handoffs and pick the most recent one for this task, or ask which to use when several efforts are in progress:
+1. If no handoff file was given above, list the available handoffs (each with its path relative to the project) and pick the most recent one for this task, or ask which to use when several efforts are in progress:
 
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/skills/session-handoff/scripts/list_handoffs.py"

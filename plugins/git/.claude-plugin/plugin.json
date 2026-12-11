@@ -1,6 +1,5 @@
 {
   "name": "git",
-  "version": "1.0.0",
   "description": "Conventional commit and pull request workflows.",
   "author": {
     "name": "crmagz"

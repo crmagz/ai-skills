@@ -20,7 +20,7 @@ Plan deliberately before implementation. Use this skill for planning only: do no
    - **Medium**: inline plan plus compact test checklist; create a durable file only for durable-review signals.
    - **Large**: durable plan with Plan, Test Matrix, and Specification.
    - **High-risk**: add a change-specific Review Checklist.
-8. For a durable plan, resolve its location with `scripts/resolve-plan-path.mjs`; never hand-build the path or write a plan into the target repository. Read an existing matching plan and update it surgically instead of overwriting it.
+8. For a durable plan, resolve its location with `node "${CLAUDE_SKILL_DIR}/scripts/resolve-plan-path.mjs"` (in Codex, use this skill's directory in place of `${CLAUDE_SKILL_DIR}`); never hand-build the path or write a plan into the target repository. Read an existing matching plan and update it surgically instead of overwriting it.
 9. End the response and every durable plan with the implementation gate below, then wait. On `adjust`, revise only affected sections, reclassify if scope changed, record the revision, and re-emit the gate.
 
 ## Durable Plan Contents

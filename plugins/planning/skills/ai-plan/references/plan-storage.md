@@ -8,9 +8,11 @@ Durable plans are stored outside the target repo:
 
 Path rules:
 
-- Resolve durable plan paths with
-  `source/skills/ai-plan/scripts/resolve-plan-path.mjs` when the
-  script is available. Do not hand-build the path.
+- Resolve durable plan paths with the skill's
+  `scripts/resolve-plan-path.mjs` when the script is available. Do not
+  hand-build the path. In Claude Code the skill directory is
+  `${CLAUDE_SKILL_DIR}`; in Codex it is the directory that contains the
+  skill's `SKILL.md`.
 - Use `$AI_PLAN_HOME` as the plan root if it is set.
 - Otherwise use `~/.codex`.
 - Set `$AI_PLAN_HOME` to override the plan root.
@@ -30,7 +32,7 @@ Path rules:
 Example:
 
 ```bash
-node source/skills/ai-plan/scripts/resolve-plan-path.mjs \
+node "${CLAUDE_SKILL_DIR}/scripts/resolve-plan-path.mjs" \
   --repo-root /Users/cristian/ihm/nodejs/devkit \
   --jira FALCON9-1234 \
   --title "Payment retry"
